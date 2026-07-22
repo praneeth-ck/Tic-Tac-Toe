@@ -1,0 +1,124 @@
+*{
+    margin: 0;
+    padding: 0;
+}
+body{
+    background-color: #447a49;
+    text-align: center;
+}
+.container{
+    height: 70vh;
+    background-color:rgb(39, 102, 102);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-content: center;
+}
+.game{
+    background-color: rgb(216, 171, 23);
+    height:60vmin;
+    width: 60vmin;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-content: center;
+    gap: 1.5vmin;
+}
+.box{
+    height:18vmin;
+    width: 18vmin;
+    border: none;
+    border-radius: 1rem;
+    background-color: rgb(20, 220, 153);
+    box-shadow: 0 10px 1rem 5px rgb(20, 19, 19,0.8) ;
+    /* 1) offset-x → horizontal shift (+ = right, - = left)
+    2) offset-y → vertical shift (+ = down, - = up)
+    3) blur-radius (optional) → how soft the shadow edges are
+    4) spread-radius (optional) → how big the shadow grows/shrinks
+    5) color → color of the shadow
+    6) inset (optional) → makes the shadow go inside the element */
+
+    font-size: 8vmin; /*here 1vmin=6px. because game class has 60vmin. so this becomes 8vmin*6px=48px*/
+    color: rgb(211, 18, 18);
+}
+
+.navs{
+    display: flex;
+    justify-content: center;
+    gap:20px
+}
+
+.reset-btn{
+    padding: 1rem;
+    font-size: 1.05rem;
+    font-weight:600;
+    color:chartreuse;
+    background-color: red;
+    border: none;
+    border-radius: 1rem;
+}
+.back{
+    padding: 1rem;
+    font-size: 1.05rem;
+    font-weight:600;
+    color:chartreuse;
+    background-color: red;
+    border: none;
+    border-radius: 1rem;
+}
+
+#new-btn{
+    padding: 1rem;
+    font-size: 0.9rem;
+    font-weight:600;
+    color:chartreuse;
+    background-color: red;
+    border: none;
+    border-radius: 1rem;
+}
+.msg-container{
+    height: 100vmin;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 40px;
+}
+#msg{
+    font-size: 100px;
+}
+.hide{ /*to hide 'winner' initially*/
+    display: none;
+}
+
+
+/* main */
+.main-box{
+    margin:100px ;
+    background-color:rgb(34, 137, 196);
+    height: 50vmin;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    gap: 25px;
+}
+#play{
+    color: rgb(1, 255, 22);
+    font-size: 3rem;
+    font-weight: bold;
+    font-style: italic;
+}
+.main-box #built{
+    padding-top: 120px;
+    font-size: 1rem;
+}
+.pvp{
+    padding: 1rem;
+    font-size: 1.05rem;
+    font-weight:600;
+    color:chartreuse;
+    background-color: red;
+    border: none;
+    border-radius: 1rem;
+}
