@@ -22,27 +22,32 @@ let winPattern=[
 
 
 
-const checkWinner=()=>{
-    for(let pattern of winPattern){
-        console.log(pattern);
-        // console.log(pattern[0],pattern[1],pattern[2]);
-        // console.log(boxes[pattern[0]],boxes[pattern[1]],boxes[pattern[2]]);
-        // console.log(boxes[pattern[0]].innerText,boxes[pattern[1]].innerText,boxes[pattern[2]].innerText);
-        
-        let pos1Val=boxes[pattern[0]].innerText;
-        let pos2Val=boxes[pattern[1]].innerText;
-        let pos3Val=boxes[pattern[2]].innerText;
+const checkWinner = () => {
+    for (let pattern of winPattern) {
+        let pos1Val = boxes[pattern[0]].innerText;
+        let pos2Val = boxes[pattern[1]].innerText;
+        let pos3Val = boxes[pattern[2]].innerText;
 
-        if(pos1Val!="" && pos2Val!="" && pos3Val!=""){
-            if(pos1Val===pos2Val && pos2Val===pos3Val){
-                console.log("Winner");
+        if (pos1Val !== "" && pos2Val !== "" && pos3Val !== "") {
+            if (pos1Val === pos2Val && pos2Val === pos3Val) {
                 showWinner(pos1Val);
+                return true; // Winner found
             }
         }
-        
     }
-}
+    return false; // No winner
+};
 
+const showDraw = () => {
+    msg.innerText = "It's a Draw!";
+    msg.style.color = "white";
+
+    movedown.innerText = "Scroll down to view";
+    msgContainer.classList.remove("hide");
+    resetbtn.classList.add("hide");
+
+    disablebox();
+};
 
 boxes.forEach((box)=>{
     box.addEventListener("click",()=>{
@@ -57,7 +62,15 @@ boxes.forEach((box)=>{
             turnO=true;
         }
         box.disabled=true;
-        checkWinner();
+        const winnerFound = checkWinner();
+
+if (!winnerFound) {
+    let filled = [...boxes].every(box => box.innerText !== "");
+
+    if (filled) {
+        showDraw();
+    }
+}
     });
 });
 
